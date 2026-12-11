@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-222158-EC5D-LiuDeBrotaTwoDesignOrthogonality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ and $n$ be positive integers with $n>d^2$. For a positive operator-valued measure (POVM) $G=(G_i)_{i=1}^n$ on $\\mathbb C^d$, define its orthogonality measure by\n$$\nS(G)_{ij}=\\operatorname{tr}(\\sqrt{G_i}\\sqrt{G_j}),\n\\qquad O(G)=\\|S(G)-I_n\\|_{\\mathrm F}^2,\n$$\nwhere $\\sqrt{G_i}$ is the positive semidefinite square root, $I_n$ is the identity matrix and $\\|\\cdot\\|_{\\mathrm F}$ is the Frobenius norm.\n\nShow that for every such POVM $E$ forming a complex projective two-design and every POVM $F$ with the same dimension and number of effects, $O(E)\\le O(F)$.",
+          "title": "Liu and DeBrota’s Conjecture Three on minimum orthogonality of projective two-design measurements",
+          "value": "The conjecture connects the second moment of a rank one quantum measurement to the least squared Frobenius distance between the Gram matrix of the square roots of effects and the identity, over all measurements with the same dimension and outcome count."
+        },
+        "zh": {
+          "statement": "设 $d$ 和 $n$ 为正整数且 $n>d^2$。对 $\\mathbb C^d$ 上的正算子值测度（POVM）$G=(G_i)_{i=1}^n$，定义其正交性度量为\n$$\nS(G)_{ij}=\\operatorname{tr}(\\sqrt{G_i}\\sqrt{G_j}),\n\\qquad O(G)=\\|S(G)-I_n\\|_{\\mathrm F}^2,\n$$\n其中 $\\sqrt{G_i}$ 是正半定平方根，$I_n$ 是单位矩阵，$\\|\\cdot\\|_{\\mathrm F}$ 是 Frobenius 范数。\n\n证明对每个构成复射影二阶设计的此类 POVM $E$，以及每个维数和效应数均与它相同的 POVM $F$，都有 $O(E)\\le O(F)$。",
+          "title": "Liu 和 DeBrota 关于射影二阶设计测量使正交性度量最小的猜想三",
+          "value": "这条猜想将秩一量子测量的二阶矩与效应平方根的格拉姆矩阵到单位矩阵的最小 Frobenius 平方距离联系起来。比较范围是维数与结果数相同的所有测量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yizhou Liu",
+          "John B. DeBrota"
+        ],
+        "locator": "Appendix C, second subsection, More Effects, page eight, Conjecture Three. The orthogonality measure is defined in Section Four, page four, Equations Nineteen and Twenty. Section Five, page five, Example Four and Equation Thirty give the value on design POVMs. The definition of a POVM is in Section One, page one.",
+        "path": "README.md",
+        "prior_credit": "Liu and DeBrota proposed the minimum claim. Their fourth example gives the value on design measurements and credits the second theorem of Renes, Blume-Kohout, Scott and Caves.",
+        "revision": "03f374a61105a8cd522b2bede634cb51a75cf5a9",
+        "sha256": "820560f6650c7487239eb84464991e37d3fef68ca612b316c9e27c457c302c99"
+      },
+      "state": "preparing",
+      "target_digest": "2f01d1961062903ec0de21ddd9bf56a1eca85e84b48d04fb02902ea5d3a30b17"
+    }
+  }
 }
