@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is admitted. The strict threshold implies a positive outcome count and leaves out the equality endpoint.",
+      "clause": "dimension-and-effect-count",
+      "conclusion": "The comparison applies for each admissible pair of dimension and effect count.",
+      "definitions": "The dimension indexes both axes of each complex effect matrix. The effect count indexes both families.",
+      "dependencies": "Finite index types encode the dimension and outcome count, with the threshold in natural number order.",
+      "hypotheses": "The dimension is positive and the number of effects strictly exceeds the square of that dimension.",
+      "nonvacuity": "Dimension one with effect count two satisfies the bounds and has an equal-scalar design.",
+      "quantifiers": "The outer binders quantify every natural number dimension and effect count satisfying the bounds.",
+      "scope_and_credit": "These are the dimension and count in Appendix C, More Effects, and Liu and DeBrota’s Conjecture Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Section One definition allows zero competitor effects. Mixing each effect with an equal identity fraction and taking the limit also covers this case under a nonvanishing convention.",
+      "clause": "measurement-axioms",
+      "conclusion": "The comparison takes place among measurements on the same space with the same number of indexed outcomes.",
+      "definitions": "A measurement is an indexed family of positive semidefinite effects with sum equal to the identity matrix.",
+      "dependencies": "The formalization uses finite matrix sums, the matrix identity and the positive semidefinite predicate.",
+      "hypotheses": "Both sides satisfy the same measurement axioms, with the additional design requirements on the candidate.",
+      "nonvacuity": "Equal identity fractions always satisfy the competitor measurement conditions for positive outcome count.",
+      "quantifiers": "Each effect index is checked for both measurement families, and each family has its own sum condition.",
+      "scope_and_credit": "The positive semidefinite condition and identity sum follow the definition in Section One of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal entry is the trace of the effect. A zero effect yields a zero row and column.",
+      "clause": "square-root-gram-matrix",
+      "conclusion": "The Lean trace expression supplies the Gram entry used in the Frobenius distance.",
+      "definitions": "The trace of the product of the positive square roots is their Hilbert–Schmidt inner product because the roots are Hermitian.",
+      "dependencies": "The continuous functional calculus square root is the positive root on these matrices, and trace follows matrix multiplication.",
+      "hypotheses": "The same measurement predicate supplies positive semidefinite inputs of equal matrix dimension.",
+      "nonvacuity": "At the admissible effect counts there are both diagonal and off diagonal pairs. In dimension one each entry is a product of nonnegative scalars.",
+      "quantifiers": "The objective evaluates the Gram entry for all pairs of effect indices, including diagonal pairs.",
+      "scope_and_credit": "The root convention is in Section One and the Gram entry is Equation Nineteen in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality indicator subtracts one only on the diagonal, and every entry remains defined for zero effects.",
+      "clause": "squared-frobenius-distance",
+      "conclusion": "The resulting real number is exactly the squared distance in Equation Twenty.",
+      "definitions": "The squared Frobenius norm adds the squared moduli of the Gram entries after subtracting identity entry by entry.",
+      "dependencies": "The complex squared modulus returns a real number for each entry and the two finite sums give the objective.",
+      "hypotheses": "The two Gram indices run over measurement outcomes, so the subtracted identity is sized by the effect count.",
+      "nonvacuity": "In dimension one with two equal effects, the squared distance equals one and the objective has nonzero value.",
+      "quantifiers": "The sum covers every row and column of the Gram matrix for the given measurement.",
+      "scope_and_credit": "Liu and DeBrota define the objective using the squared Frobenius norm in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one has unit projectors equal to identity. The nonzero condition ensures a valid normalization for every design effect.",
+      "clause": "rank-one-effects-and-weights",
+      "conclusion": "Trace normalization yields the rank one projector and the sum-to-identity condition makes the weights sum to one.",
+      "definitions": "A positive semidefinite rank one effect is its positive trace times a unit vector projector. Trace divided by dimension is its probability weight.",
+      "dependencies": "Matrix trace and entry conjugation give the normalization and entries of the unit vector projector.",
+      "hypotheses": "The candidate satisfies the measurement axioms and each of its effects is nonzero, so each trace is positive.",
+      "nonvacuity": "Equal positive scalar effects give nonzero rank one effects in dimension one.",
+      "quantifiers": "Each effect in the candidate family has its own unit vector and an outer product entry equality for all row and column indices.",
+      "scope_and_credit": "Equation One gives the effect-trace convention and Example Four specifies rank one for design measurements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When all indices coincide the two indicators both contribute. In dimension one their sum divided by two is one.",
+      "clause": "projective-second-moment",
+      "conclusion": "Multiplying by the dimension gives a product of effect entries divided by their trace and the two indicator terms divided by dimension plus one.",
+      "definitions": "The weighted projector second moment is identity plus tensor swap divided by dimension times its successor.",
+      "dependencies": "The two indicators are the basis entries of identity and swap, with finite sums and complex division implementing the component equality.",
+      "hypotheses": "Every design effect has positive trace, and the normalized weight and projector for each effect use that same trace.",
+      "nonvacuity": "For equal scalar effects in dimension one the sum of the moment entries equals one, satisfying the identity.",
+      "quantifiers": "Every entry is checked over the two tensor row indices and the two tensor column indices.",
+      "scope_and_credit": "The projective moment expresses the design condition invoked by Conjecture Three and Example Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate is also a competitor and gives equality under self-comparison. The count must exceed the squared dimension.",
+      "clause": "universal-minimum",
+      "conclusion": "The candidate value is less than or equal to the competitor value, so each given candidate attains a minimum.",
+      "definitions": "The same real orthogonality functional evaluates the two indexed families.",
+      "dependencies": "The final implication uses the frozen measurement predicate, design predicate and orthogonality definition.",
+      "hypotheses": "Both families satisfy the measurement axioms, with the rank one and moment constraints on the candidate.",
+      "nonvacuity": "The equal-scalar design in dimension one with two outcomes is an instance of the candidate and challenger domains.",
+      "quantifiers": "For each fixed admissible dimension and count, the target quantifies every design candidate and every competing measurement.",
+      "scope_and_credit": "Page eight attributes this minimum assertion to Liu and DeBrota as Conjecture Three in Appendix C, More Effects.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9753f5e0e91a013c5679e49b127fae2c203795a3dcdda3c278575d0fadab555a",
+  "repository": "lean4human/L4H-20261211-222158-EC5D-LiuDeBrotaTwoDesignOrthogonality",
+  "reviewer_operation": "site-review-J20-TZVpIt2iREb0X9hejZMi2fordpkd9nM0GghJ4eQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numbered minimum assertion on page eight fixes the dimension and effect count and compares every qualifying design with every measurement at that size. The frozen source and target preserve the strict numerical domain, both measurement predicates, positive square roots, Gram matrix, squared Frobenius objective, rank one weighted moment and inequality direction. The original authors give the measurement definition in Section One, the objective in Section Four and the design context in Example Four. The other numbered conjectures and the opening classification question have distinct source locations.",
+  "source_digest": "820560f6650c7487239eb84464991e37d3fef68ca612b316c9e27c457c302c99",
+  "target_id": "proposition"
+}

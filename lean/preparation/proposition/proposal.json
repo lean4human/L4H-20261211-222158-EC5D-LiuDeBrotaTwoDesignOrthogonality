@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ and $n$ be positive integers with $n>d^2$. For a positive operator-valued measure (POVM) $G=(G_i)_{i=1}^n$ on $\\mathbb C^d$, define its orthogonality measure by",
+      "id": "dimension-and-effect-count",
+      "lean_fragment": "  ∀ (d n : ℕ), 0 < d → d ^ 2 < n →\n    let Effect := Matrix (Fin d) (Fin d) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A POVM $G=(G_i)_{i=1}^n$ here is a family of $n$ positive semidefinite effects and satisfies $\\sum_{i=1}^n G_i=I_d$.",
+      "id": "measurement-axioms",
+      "lean_fragment": "    let isPOVM : (Fin n → Effect) → Prop := fun E =>\n      (∀ i, (E i).PosSemidef) ∧ (∑ i, E i) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS(G)_{ij}=\\operatorname{tr}(\\sqrt{G_i}\\sqrt{G_j}),\n\\qquad O(G)=\\|S(G)-I_n\\|_{\\mathrm F}^2,\n$$\nwhere $\\sqrt{G_i}$ is the positive semidefinite square root, $I_n$ is the identity matrix and $\\|\\cdot\\|_{\\mathrm F}$ is the Frobenius norm.",
+      "id": "square-root-gram-matrix",
+      "lean_fragment": "        Complex.normSq\n          (Matrix.trace (CFC.sqrt (E i) * CFC.sqrt (E j)) -\n            (if i = j then (1 : ℂ) else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS(G)_{ij}=\\operatorname{tr}(\\sqrt{G_i}\\sqrt{G_j}),\n\\qquad O(G)=\\|S(G)-I_n\\|_{\\mathrm F}^2,\n$$\nwhere $\\sqrt{G_i}$ is the positive semidefinite square root, $I_n$ is the identity matrix and $\\|\\cdot\\|_{\\mathrm F}$ is the Frobenius norm.",
+      "id": "squared-frobenius-distance",
+      "lean_fragment": "    let orthogonality : (Fin n → Effect) → ℝ := fun E =>\n      ∑ i : Fin n, ∑ j : Fin n,\n        Complex.normSq\n          (Matrix.trace (CFC.sqrt (E i) * CFC.sqrt (E j)) -\n            (if i = j then (1 : ℂ) else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the design condition on $E$, every effect has rank one. Write $e_i=\\operatorname{tr}(E_i)$, $P_i=E_i/e_i$ and $w_i=e_i/d$. The projections $P_i$ with the POVM weights $w_i$ satisfy the complex projective two-design moment identity",
+      "id": "rank-one-effects-and-weights",
+      "lean_fragment": "    let isDesign : (Fin n → Effect) → Prop := fun E =>\n      (∀ i, E i ≠ 0 ∧ ∃ v : Fin d → ℂ,\n        (∑ a, Complex.normSq (v a)) = 1 ∧\n          ∀ a b : Fin d, E i a b = Matrix.trace (E i) * (v a * star (v b))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the design condition on $E$, every effect has rank one. Write $e_i=\\operatorname{tr}(E_i)$, $P_i=E_i/e_i$ and $w_i=e_i/d$. The projections $P_i$ with the POVM weights $w_i$ satisfy the complex projective two-design moment identity\n$$\n\\sum_{i=1}^n w_i(P_i\\otimes P_i)=\\frac{I_{d^2}+T}{d(d+1)},\n$$\nwhere $T$ interchanges the two tensor factors, so $T(x\\otimes y)=y\\otimes x$.",
+      "id": "projective-second-moment",
+      "lean_fragment": "      ∀ a b c k : Fin d,\n        (∑ i : Fin n, E i a c * E i b k / Matrix.trace (E i)) =\n          ((if a = c ∧ b = k then (1 : ℂ) else 0) +\n            (if a = k ∧ b = c then (1 : ℂ) else 0)) / ((d : ℂ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every such POVM $E$ forming a complex projective two-design and every POVM $F$ with the same dimension and number of effects, $O(E)\\le O(F)$.",
+      "id": "universal-minimum",
+      "lean_fragment": "    ∀ E, isPOVM E → isDesign E → ∀ F, isPOVM F → orthogonality E ≤ orthogonality F",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-03f374a61105a8cd522b2bede634cb51a75cf5a9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition compares every candidate design with every measurement of the same dimension and outcome count. It specifies the weights through the effect traces and writes the design moment in matrix entries in Lean.",
+      "credit": "Yizhou Liu and John B. DeBrota proposed Conjecture Three. Their fourth example gives the value on design measurements using a corollary of the second theorem of Renes, Blume-Kohout, Scott and Caves.",
+      "motivation": "The authors ask how close the square roots of the effects of a quantum measurement can come to an orthonormal family when the number of outcomes exceeds the square of the dimension. A complex projective two-design prescribes a second moment for this comparison.",
+      "statement": "Let $d$ and $n$ be positive integers with $n>d^2$. For a positive operator-valued measure (POVM) $G=(G_i)_{i=1}^n$ on $\\mathbb C^d$, define its orthogonality measure by\n$$\nS(G)_{ij}=\\operatorname{tr}(\\sqrt{G_i}\\sqrt{G_j}),\n\\qquad O(G)=\\|S(G)-I_n\\|_{\\mathrm F}^2,\n$$\nwhere $\\sqrt{G_i}$ is the positive semidefinite square root, $I_n$ is the identity matrix and $\\|\\cdot\\|_{\\mathrm F}$ is the Frobenius norm.\n\nShow that for every such POVM $E$ forming a complex projective two-design and every POVM $F$ with the same dimension and number of effects, $O(E)\\le O(F)$.",
+      "title": "Liu and DeBrota’s Conjecture Three on minimum orthogonality of projective two-design measurements"
+    },
+    "zh": {
+      "contribution": "冻结命题保留原猜想对每个设计测量和每个同维同结果数测量的最优性比较。题面用效应的迹指定权重，Lean 用矩阵条目表达设计的二阶矩。",
+      "credit": "猜想三由 Yizhou Liu 和 John B. DeBrota 提出。两人在第四个例子中给出设计测量的正交性取值，并将该取值归于 Renes、Blume-Kohout、Scott 和 Caves 的第二个定理的推论。",
+      "motivation": "当测量的结果数超过空间维数的平方时，原作者问各效应的正半定平方根组成的族最接近标准正交族的程度。复射影二阶设计给出了候选测量的二阶矩条件。",
+      "statement": "设 $d$ 和 $n$ 为正整数且 $n>d^2$。对 $\\mathbb C^d$ 上的正算子值测度（POVM）$G=(G_i)_{i=1}^n$，定义其正交性度量为\n$$\nS(G)_{ij}=\\operatorname{tr}(\\sqrt{G_i}\\sqrt{G_j}),\n\\qquad O(G)=\\|S(G)-I_n\\|_{\\mathrm F}^2,\n$$\n其中 $\\sqrt{G_i}$ 是正半定平方根，$I_n$ 是单位矩阵，$\\|\\cdot\\|_{\\mathrm F}$ 是 Frobenius 范数。\n\n证明对每个构成复射影二阶设计的此类 POVM $E$，以及每个维数和效应数均与它相同的 POVM $F$，都有 $O(E)\\le O(F)$。",
+      "title": "Liu 和 DeBrota 关于射影二阶设计测量使正交性度量最小的猜想三"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-222158-EC5D-LiuDeBrotaTwoDesignOrthogonality",
+  "review_scope": {
+    "boundary_cases": "Dimension one is included and the effect count must strictly exceed the squared dimension. The measurement definition allows zero competitor effects. Under a nonvanishing count convention, the same comparison follows by mixing with small equal identity fractions and taking a limit.",
+    "correspondence": {
+      "conclusion": "The orthogonality measure of the candidate design is at most that of each competing measurement with matching dimension and effect count.",
+      "correspondence": "Finite complex matrices implement the effects. A unit vector represents each trace normalized rank one effect. Expanding the tensor identity on basis pairs and multiplying by the dimension gives the entry product divided by the effect trace and the two indicators divided by the dimension plus one.",
+      "definitions": "Section One specifies positive semidefinite effects summing to identity. Section Four uses the Gram matrix of their positive roots and its squared Frobenius distance from identity. The design predicate uses rank one effects and normalized trace weights.",
+      "hypotheses": "The dimension is positive and the number of effects strictly exceeds its square. Both families satisfy the measurement axioms. The rank one and second moment requirements apply to the candidate.",
+      "reviewer": "site-review-J20-TZVpIt2iREb0X9hejZMi2fordpkd9nM0GghJ4eQ",
+      "scope": "The comparison is the numbered minimum claim of Conjecture Three. The opening of Appendix C asks the broader question of finding the minimizing measurements in both outer ranges. Conjecture Two tests a coordinate-block construction with fewer effects than the dimension.",
+      "source_statement": "Appendix C, More Effects, poses Conjecture Three on page eight of the Liu and DeBrota paper. It compares each design measurement with every measurement at fixed dimension and effect count above the squared dimension."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, matrices, complex arithmetic, the positive semidefinite predicate and the continuous functional calculus square root. The minimum assertion is the proposition to be proved.",
+    "domains": "Dimension and effect count range over natural numbers. Both families are indexed by the same finite outcome type on square complex matrices in the given dimension. The objective is real.",
+    "nonvacuity": "In dimension one, equal positive scalar effects summing to one give a design at each allowed effect count. In every admissible dimension and count, the equal identity fractions give a comparison measurement.",
+    "preparer": "site-publication-03f374a61105a8cd522b2bede634cb51a75cf5a9",
+    "reviewer": "site-review-J20-TZVpIt2iREb0X9hejZMi2fordpkd9nM0GghJ4eQ",
+    "source_sha256": "820560f6650c7487239eb84464991e37d3fef68ca612b316c9e27c457c302c99",
+    "target_digest": "2f01d1961062903ec0de21ddd9bf56a1eca85e84b48d04fb02902ea5d3a30b17"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yizhou Liu",
+      "John B. DeBrota"
+    ],
+    "locator": "Appendix C, second subsection, More Effects, page eight, Conjecture Three. The orthogonality measure is defined in Section Four, page four, Equations Nineteen and Twenty. Section Five, page five, Example Four and Equation Thirty give the value on design POVMs. The definition of a POVM is in Section One, page one.",
+    "path": "README.md",
+    "prior_credit": "Liu and DeBrota proposed the minimum claim. Their fourth example gives the value on design measurements and credits the second theorem of Renes, Blume-Kohout, Scott and Caves.",
+    "revision": "03f374a61105a8cd522b2bede634cb51a75cf5a9",
+    "sha256": "820560f6650c7487239eb84464991e37d3fef68ca612b316c9e27c457c302c99"
+  },
+  "source_digest": "820560f6650c7487239eb84464991e37d3fef68ca612b316c9e27c457c302c99",
+  "sources": {
+    "README.md": {
+      "sha256": "820560f6650c7487239eb84464991e37d3fef68ca612b316c9e27c457c302c99"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d n : ℕ), 0 < d → d ^ 2 < n →\n    let Effect := Matrix (Fin d) (Fin d) ℂ\n    let isPOVM : (Fin n → Effect) → Prop := fun E =>\n      (∀ i, (E i).PosSemidef) ∧ (∑ i, E i) = 1\n    let isDesign : (Fin n → Effect) → Prop := fun E =>\n      (∀ i, E i ≠ 0 ∧ ∃ v : Fin d → ℂ,\n        (∑ a, Complex.normSq (v a)) = 1 ∧\n          ∀ a b : Fin d, E i a b = Matrix.trace (E i) * (v a * star (v b))) ∧\n      ∀ a b c k : Fin d,\n        (∑ i : Fin n, E i a c * E i b k / Matrix.trace (E i)) =\n          ((if a = c ∧ b = k then (1 : ℂ) else 0) +\n            (if a = k ∧ b = c then (1 : ℂ) else 0)) / ((d : ℂ) + 1)\n    let orthogonality : (Fin n → Effect) → ℝ := fun E =>\n      ∑ i : Fin n, ∑ j : Fin n,\n        Complex.normSq\n          (Matrix.trace (CFC.sqrt (E i) * CFC.sqrt (E j)) -\n            (if i = j then (1 : ℂ) else 0))\n    ∀ E, isPOVM E → isDesign E → ∀ F, isPOVM F → orthogonality E ≤ orthogonality F\n",
+    "state": "preparing",
+    "target_digest": "2f01d1961062903ec0de21ddd9bf56a1eca85e84b48d04fb02902ea5d3a30b17"
+  },
+  "target_id": "proposition"
+}
