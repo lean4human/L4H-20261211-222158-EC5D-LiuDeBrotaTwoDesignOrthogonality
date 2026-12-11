@@ -24,6 +24,30 @@
           "value": "这条猜想将秩一量子测量的二阶矩与效应平方根的格拉姆矩阵到单位矩阵的最小 Frobenius 平方距离联系起来。比较范围是维数与结果数相同的所有测量。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is included and the effect count must strictly exceed the squared dimension. The measurement definition allows zero competitor effects. Under a nonvanishing count convention, the same comparison follows by mixing with small equal identity fractions and taking a limit.",
+        "correspondence": {
+          "conclusion": "The orthogonality measure of the candidate design is at most that of each competing measurement with matching dimension and effect count.",
+          "correspondence": "Finite complex matrices implement the effects. A unit vector represents each trace normalized rank one effect. Expanding the tensor identity on basis pairs and multiplying by the dimension gives the entry product divided by the effect trace and the two indicators divided by the dimension plus one.",
+          "definitions": "Section One specifies positive semidefinite effects summing to identity. Section Four uses the Gram matrix of their positive roots and its squared Frobenius distance from identity. The design predicate uses rank one effects and normalized trace weights.",
+          "hypotheses": "The dimension is positive and the number of effects strictly exceeds its square. Both families satisfy the measurement axioms. The rank one and second moment requirements apply to the candidate.",
+          "reviewer": "site-review-J20-TZVpIt2iREb0X9hejZMi2fordpkd9nM0GghJ4eQ",
+          "scope": "The comparison is the numbered minimum claim of Conjecture Three. The opening of Appendix C asks the broader question of finding the minimizing measurements in both outer ranges. Conjecture Two tests a coordinate-block construction with fewer effects than the dimension.",
+          "source_statement": "Appendix C, More Effects, poses Conjecture Three on page eight of the Liu and DeBrota paper. It compares each design measurement with every measurement at fixed dimension and effect count above the squared dimension."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, matrices, complex arithmetic, the positive semidefinite predicate and the continuous functional calculus square root. The minimum assertion is the proposition to be proved.",
+        "domains": "Dimension and effect count range over natural numbers. Both families are indexed by the same finite outcome type on square complex matrices in the given dimension. The objective is real.",
+        "evidence": {
+          "audit_sha256": "02e12f4066b48a91f6f1c7282a2a113ae2c9b96a7da7a97ce9f72d706e08e6a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9753f5e0e91a013c5679e49b127fae2c203795a3dcdda3c278575d0fadab555a"
+        },
+        "nonvacuity": "In dimension one, equal positive scalar effects summing to one give a design at each allowed effect count. In every admissible dimension and count, the equal identity fractions give a comparison measurement.",
+        "preparer": "site-publication-03f374a61105a8cd522b2bede634cb51a75cf5a9",
+        "reviewer": "site-review-J20-TZVpIt2iREb0X9hejZMi2fordpkd9nM0GghJ4eQ",
+        "source_sha256": "820560f6650c7487239eb84464991e37d3fef68ca612b316c9e27c457c302c99",
+        "target_digest": "2f01d1961062903ec0de21ddd9bf56a1eca85e84b48d04fb02902ea5d3a30b17"
+      },
       "source": {
         "authors": [
           "Yizhou Liu",
@@ -35,7 +59,7 @@
         "revision": "03f374a61105a8cd522b2bede634cb51a75cf5a9",
         "sha256": "820560f6650c7487239eb84464991e37d3fef68ca612b316c9e27c457c302c99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2f01d1961062903ec0de21ddd9bf56a1eca85e84b48d04fb02902ea5d3a30b17"
     }
   }
